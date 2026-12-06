@@ -1,0 +1,40 @@
+import mongoose from 'mongoose';
+
+interface PaymentAttrs {
+  orderId: string;
+  stripeId: string;
+}
+
+interface PaymentDoc extends mongoose.Document {
+  orderId: string;
+  stripeId: string;
+}
+
+interface PaymentModel extends mongoose.Model<PaymentDoc> {
+  build(attrs: PaymentAttrs): PaymentDoc;
+}
+
+const paymentSchema = new mongoose.Schema(
+  {
+    orderId: { required: true, type: String, unique: true },
+    stripeId: { required: true, type: String },
+  },
+  {
+    toJSON: {
+      transform(_doc, ret) {
+        const transformed = ret as Record<string, unknown> & { _id?: unknown };
+        transformed.id = transformed._id;
+        delete transformed._id;
+      },
+    },
+  },
+);
+
+paymentSchema.statics.build = (attrs: PaymentAttrs) => new Payment(attrs);
+
+const Payment = mongoose.model<PaymentDoc, PaymentModel>(
+  'Payment',
+  paymentSchema,
+);
+
+export { Payment };

@@ -1,0 +1,10 @@
+**/node_modules
+**/.next
+**/coverage
+**/build
+**/dist
+**/__test__
+**/*.test.ts
+.git
+cookies.txt
+**/npm-debug.log
