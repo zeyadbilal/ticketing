@@ -52,15 +52,15 @@ Each API service owns its MongoDB database. Services maintain local copies of re
 
 ### Services
 
-| Service | Responsibility |
-| --- | --- |
-| `auth` | User accounts, password verification, and JWT-backed cookie sessions. |
-| `tickets` | Ticket catalog and ticket ownership; publishes ticket changes. |
-| `orders` | Reservations, order lifecycle, and order status. |
-| `payments` | Stripe charges and payment records. |
-| `expiration` | Schedules reservation expiry jobs and publishes expiration events. |
-| `client` | Next.js and React storefront and account/checkout pages. |
-| `common` | Shared TypeScript errors, middleware, event contracts, and order types, published as `@zbgtickets/common`. |
+| Service      | Responsibility                                                                                             |
+| ------------ | ---------------------------------------------------------------------------------------------------------- |
+| `auth`       | User accounts, password verification, and JWT-backed cookie sessions.                                      |
+| `tickets`    | Ticket catalog and ticket ownership; publishes ticket changes.                                             |
+| `orders`     | Reservations, order lifecycle, and order status.                                                           |
+| `payments`   | Stripe charges and payment records.                                                                        |
+| `expiration` | Schedules reservation expiry jobs and publishes expiration events.                                         |
+| `client`     | Next.js and React storefront and account/checkout pages.                                                   |
+| `common`     | Shared TypeScript errors, middleware, event contracts, and order types, published as `@zbgtickets/common`. |
 
 ### Event flow
 
@@ -82,21 +82,21 @@ Each API service owns its MongoDB database. Services maintain local copies of re
 
 All API routes are served through the ingress on `ticketing.dev`.
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `POST` | `/api/users/signup` | Create an account with an email and password. |
-| `POST` | `/api/users/signin` | Sign in and establish a session. |
-| `POST` | `/api/users/signout` | End the current session. |
-| `GET` | `/api/users/currentuser` | Return the current user, or `null`. |
-| `GET` | `/api/tickets` | List tickets. |
-| `POST` | `/api/tickets` | Create a ticket (authenticated). |
-| `GET` | `/api/tickets/:id` | Retrieve a ticket. |
-| `PUT` | `/api/tickets/:id` | Update an owned, unreserved ticket (authenticated). |
-| `GET` | `/api/orders` | List the signed-in user's orders. |
-| `POST` | `/api/orders` | Create an order for a ticket (authenticated). |
-| `GET` | `/api/orders/:orderId` | Retrieve an owned order (authenticated). |
-| `DELETE` | `/api/orders/:orderId` | Cancel an owned, incomplete order (authenticated). |
-| `POST` | `/api/payments` | Charge an eligible order using a Stripe token (authenticated). |
+| Method   | Path                     | Purpose                                                        |
+| -------- | ------------------------ | -------------------------------------------------------------- |
+| `POST`   | `/api/users/signup`      | Create an account with an email and password.                  |
+| `POST`   | `/api/users/signin`      | Sign in and establish a session.                               |
+| `POST`   | `/api/users/signout`     | End the current session.                                       |
+| `GET`    | `/api/users/currentuser` | Return the current user, or `null`.                            |
+| `GET`    | `/api/tickets`           | List tickets.                                                  |
+| `POST`   | `/api/tickets`           | Create a ticket (authenticated).                               |
+| `GET`    | `/api/tickets/:id`       | Retrieve a ticket.                                             |
+| `PUT`    | `/api/tickets/:id`       | Update an owned, unreserved ticket (authenticated).            |
+| `GET`    | `/api/orders`            | List the signed-in user's orders.                              |
+| `POST`   | `/api/orders`            | Create an order for a ticket (authenticated).                  |
+| `GET`    | `/api/orders/:orderId`   | Retrieve an owned order (authenticated).                       |
+| `DELETE` | `/api/orders/:orderId`   | Cancel an owned, incomplete order (authenticated).             |
+| `POST`   | `/api/payments`          | Charge an eligible order using a Stripe token (authenticated). |
 
 Request validation and authorization are enforced by the corresponding service routes. See each service's `src/routes` directory for request schemas and response details.
 
@@ -164,17 +164,17 @@ The `auth` package exposes `npm test` in Jest watch mode and does not define a `
 
 ## Configuration
 
-| Variable | Used by | Description |
-| --- | --- | --- |
-| `JWT_KEY` | `auth`, `tickets`, `orders`, `payments` | Secret used for JWT signing and verification. Kubernetes reads it from `jwt-secret`. |
-| `MONGO_URI` | API services | Connection string for that service's MongoDB database. |
-| `NATS_CLIENT_ID` | `tickets`, `orders`, `payments`, `expiration` | Unique NATS Streaming client identifier. |
-| `NATS_URL` | `tickets`, `orders`, `payments`, `expiration` | NATS Streaming server address. |
-| `NATS_CLUSTER_ID` | `tickets`, `orders`, `payments`, `expiration` | NATS Streaming cluster name; the Kubernetes manifests use `ticketing`. |
-| `REDIS_HOST` | `expiration` | Redis host used by the expiration queue. |
-| `STRIPE_KEY` | `payments` | Stripe secret API key; use a test key for development. |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | `client` | Stripe publishable key used by the checkout UI; optional in the Kubernetes deployment. |
-| `COOKIE_SECURE` | `auth`, `orders`, `payments` | When set to the string `true`, enables secure cookies in these services. |
+| Variable                             | Used by                                       | Description                                                                            |
+| ------------------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `JWT_KEY`                            | `auth`, `tickets`, `orders`, `payments`       | Secret used for JWT signing and verification. Kubernetes reads it from `jwt-secret`.   |
+| `MONGO_URI`                          | API services                                  | Connection string for that service's MongoDB database.                                 |
+| `NATS_CLIENT_ID`                     | `tickets`, `orders`, `payments`, `expiration` | Unique NATS Streaming client identifier.                                               |
+| `NATS_URL`                           | `tickets`, `orders`, `payments`, `expiration` | NATS Streaming server address.                                                         |
+| `NATS_CLUSTER_ID`                    | `tickets`, `orders`, `payments`, `expiration` | NATS Streaming cluster name; the Kubernetes manifests use `ticketing`.                 |
+| `REDIS_HOST`                         | `expiration`                                  | Redis host used by the expiration queue.                                               |
+| `STRIPE_KEY`                         | `payments`                                    | Stripe secret API key; use a test key for development.                                 |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | `client`                                      | Stripe publishable key used by the checkout UI; optional in the Kubernetes deployment. |
+| `COOKIE_SECURE`                      | `auth`, `orders`, `payments`                  | When set to the string `true`, enables secure cookies in these services.               |
 
 The Kubernetes manifests set in-cluster service values for the database, NATS, and Redis URLs. For standalone local runs, set the relevant variables for each process and point them to services accessible from your development machine. See `infra/k8s` and each service's `src/index.ts` for deployment-specific details.
 
